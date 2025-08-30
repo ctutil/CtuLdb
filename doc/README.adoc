@@ -1,0 +1,48 @@
+= Ctu Ldb
+:source-highlighter: highlightjs
+:toc: auto
+:icons: font
+:experimental:
+
+== Who am I
+
+I'm a lightweight database implemetation. 
+
+* I'm intended for small data (< 1000 records). 
+* I'm file based. 
+* My file extension is adviced as 'db'. 
+* I continuously write my db file for a 
+* single user.
+* I search the data linearly.
+
+== Installation
+
+Please install it as a regular Cuis smalltalk package from the file list.
+
+It requires the `Regex-Core` package (and its dependencies), which will be automatically installed if it's downloaded for Cuis Smalltalk.
+
+== Usage
+
+I've a fluent API. Which means that if you click on my categories you can see the next sendable messages. This looks like: 
+
+[ditaa]
+....
+
+new -----> file: -----> readFunction:    ------> createAll:    -----> deselect
+                  ^     select:             |    delete: 
+                  |     writeFunction:      |    deleteAll: 
+                  |                         |    readAll 
+                  |                         |    update: 
+                  |                         |    updateAll: 
+                  \-------------------------/
+
+....
+
+.Read data where the age is >= 65 years:
+[source,Smalltalk] 
+----
+		| readData |
+		readData _ ldb select: [ :r | ((r at: 'age') asNumber) >= 65]; readAll.
+----
+
+For detailed examples please refer to the tests!
